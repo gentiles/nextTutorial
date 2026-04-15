@@ -425,6 +425,7 @@ return (
           className='hover:text-blue-500'
         >
           <h2>{tour.name}</h2>
+       
         </Link>
       );
     })}
