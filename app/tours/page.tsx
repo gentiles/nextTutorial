@@ -12,6 +12,7 @@ type Tour = {
 };
 
 async function TourPage() {
+  await new Promise((resolve) => setTimeout(resolve, 3000));
   const response = await fetch(url);
   const data: Tour[] = await response.json();
   console.log(data);

@@ -1,9 +1,21 @@
 import React from "react";
+import { fetchUsers } from "../utils/actions";
 
-function UserLists() {
+async function UserLists() {
+  const users = await fetchUsers();
   return (
     <div>
-      <h3>this is user lists</h3>
+      {users.length ? (
+        <div>
+          {users.map((user) => (
+            <h4 key={user.id} className="capitalize text-lg">
+              {user.firstName} {user.lastName}
+            </h4>
+          ))}
+        </div>
+      ) : (
+        <p> No users found..</p>
+      )}
     </div>
   );
 }

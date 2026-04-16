@@ -1,17 +1,30 @@
+"use client";
 import React from "react";
-const createUser = async () => {
-  "use server";
-  console.log("creating user....");
-};
+import { createUser } from "../utils/actions";
+import { useFormStatus, useFormState } from "react-dom";
 
+///////////form styles
 const formStyle = "max-w-lg flex flex-col gap-y-4  shadow rounded p-8";
 const inputStyle = "border shadow rounded py-2 px-3 text-gray-700";
 const btnStyle =
   "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded capitalize";
-function Form() {
+
+////////////submit button component
+const SubmitButton = () => {
+  const { pending } = useFormStatus();
   return (
-    <form action={createUser} className={formStyle}>
+    <button type="submit" className={btnStyle} disabled={pending}>
+      {pending ? "Submitting..." : "Submit"}
+    </button>
+  );
+};
+
+function Form() {
+  const [message, formAction] = useFormState(createUser, null);
+  return (
+    <form action={formAction} className={formStyle}>
       <h2 className="text-2xl capitalize mb-4">create user</h2>
+      {message && <p>{message}</p>}
       <input
         type="text"
         name="firstName"
@@ -26,9 +39,7 @@ function Form() {
         className={inputStyle}
         defaultValue="smith"
       />
-      <button type="submit" className={btnStyle}>
-        submit
-      </button>
+      <SubmitButton />
     </form>
   );
 }
