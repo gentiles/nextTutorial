@@ -33,8 +33,16 @@ export const fetchUsers = async (): Promise<User[]> => {
   return users;
 };
 
-const saveUser = async (user: User) => {
+export const saveUser = async (user: User) => {
   const users = await fetchUsers();
   users.push(user);
   await writeFile("users.json", JSON.stringify(users));
+};
+
+export const deleteUser = async (formdata: FormData) => {
+  const id = formdata.get("id") as string;
+  const users = await fetchUsers();
+  const filteredUsers = users.filter((user) => user.id !== id);
+  await writeFile("users.json", JSON.stringify(filteredUsers));
+  revalidatePath("/actions");
 };
